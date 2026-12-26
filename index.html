@@ -7,7 +7,7 @@
 :root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#17251f;background:#f3f5f1}*{box-sizing:border-box}body{margin:0}.top{background:#102d24;color:white;padding:25px 18px 22px}.wrap{max-width:900px;margin:auto}.brand{font-size:12px;letter-spacing:2px;color:#b8c9bd;font-weight:700}.top h1{margin:8px 0 4px;font-size:25px}.version{font-size:11px;color:#b9cdbf;letter-spacing:1px}.tabs{display:flex;gap:7px;overflow:auto;padding:12px 14px;background:white;border-bottom:1px solid #e2e8e2}.tabs button{white-space:nowrap;border:0;background:#edf2ed;border-radius:20px;padding:10px 14px;color:#31463a;font-weight:650}.tabs button.active{background:#173d2d;color:white}main{max-width:900px;margin:auto;padding:16px}.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid #e3e9e3;border-radius:16px;padding:17px;margin-bottom:13px;box-shadow:0 3px 12px #102d2408}h2{font-size:17px;margin:0 0 14px}.muted{color:#718076;font-size:13px}label{display:block;font-size:12px;color:#607067;font-weight:700;margin:10px 0 5px}input,select{width:100%;border:1px solid #d8e1d9;border-radius:10px;padding:11px;background:white;font:inherit;color:#17251f}button{cursor:pointer}.btn{border:0;border-radius:10px;background:#17432f;color:white;padding:11px 15px;font-weight:700}.btn.light{background:#edf3ee;color:#234332}.btn.warn{background:#a45b32}.btn:disabled{opacity:.4}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#f2f6f2;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:#68776c}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{flex:1}.choice{display:flex;gap:8px}.choice button{flex:1;border:1px solid #d7e1d8;background:white;border-radius:10px;padding:12px;font-weight:700}.choice button.sel{background:#17432f;color:white;border-color:#17432f}.player{display:grid;grid-template-columns:1fr 90px 38px;gap:7px;align-items:end;margin:9px 0}.player label{margin-top:0}.group{border:1px solid #e1e9e1;border-radius:12px;padding:13px;margin:10px 0}.group h3{margin:0;font-size:14px}.tag{font-size:11px;border-radius:20px;padding:5px 8px;background:#eef3ee;color:#35513d}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.empty{padding:18px;text-align:center;color:#819087;font-size:13px}small{color:#718076}@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}main{padding:12px}.player{grid-template-columns:1fr 75px 34px}}
 </style></head>
 <body>
-<header class="top"><div class="wrap"><div class="brand">⛳ CLUB · ORGANIZACIÓN SEMANAL</div><h1>CONFIRMACIONES DOMINGO</h1><div class="version">VERSIÓN 1.0 · BETA LOCAL</div></div></header>
+<header class="top"><div class="wrap"><div class="brand">⛳ CLUB · ORGANIZACIÓN SEMANAL</div><h1>CONFIRMACIONES DOMINGO</h1><div class="version">VERSIÓN 1.1 · RESPALDO LOCAL</div></div></header>
 <nav class="tabs"><button class="active" data-tab="evento">Convocatoria</button><button data-tab="jugadores">Jugadores</button><button data-tab="grupos">Grupos</button><button data-tab="publicar">Publicar</button></nav>
 <main>
 <section id="evento" class="panel active">
@@ -17,7 +17,12 @@
 </section>
 <section id="jugadores" class="panel"><div class="card"><h2>Catálogo permanente</h2><div class="grid"><div><label>Nombre</label><input id="newName" placeholder="Nombre del jugador"></div><div><label>Hándicap</label><select id="newHcp"></select></div></div><div class="actions"><button class="btn" onclick="addPlayer()">Agregar jugador</button></div><div id="roster"></div></div></section>
 <section id="grupos" class="panel"><div class="card"><h2>Armado manual de grupos</h2><p class="muted">Cada grupo debe tener mínimo 4 y máximo 5 jugadores. Selecciona jugador y hándicap en cada fila.</p><label>Número de grupos</label><select id="groupCount" onchange="renderGroups()"></select><div id="groups"></div><div class="actions"><button class="btn" onclick="validateGroups()">Validar grupos</button></div><p id="validation" class="muted"></p></div></section>
-<section id="publicar" class="panel"><div class="card"><h2>Resumen para WhatsApp</h2><p class="muted">Genera el texto con confirmados y grupos validados para copiarlo al chat.</p><div id="summary" class="muted">Todavía no hay resumen generado.</div><div class="actions"><button class="btn" onclick="makeSummary()">Generar resumen</button><button class="btn light" onclick="copySummary()">Copiar texto</button></div></div></section>
+<section id="publicar" class="panel"><div class="card"><h2>Resumen para WhatsApp</h2><p class="muted">Genera el texto con confirmados y grupos validados para copiarlo al chat.</p><div id="summary" class="muted">Todavía no hay resumen generado.</div><div class="actions"><button class="btn" onclick="makeSummary()">Generar resumen</button><button class="btn light" onclick="copySummary()">Copiar texto</button></div></div>
+<div class="card"><h2>Respaldo de información</h2>
+<p class="muted">Guarda una copia de todos los jugadores, confirmaciones, invitados, grupos y datos de la convocatoria en un archivo. Puedes restaurarlo en este mismo dispositivo o en otro.</p>
+<div class="actions"><button class="btn" onclick="exportBackup()">Descargar respaldo</button><button class="btn light" onclick="$('backupFile').click()">Importar respaldo</button></div>
+<input id="backupFile" type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)">
+<p class="muted" id="backupStatus">Recomendación: descarga un respaldo después de cada domingo.</p></div></section>
 <footer class="muted" style="text-align:center;padding:12px">Beta local · La información se guarda en este dispositivo. Sin sincronización entre teléfonos todavía.</footer>
 </main>
 <script>
@@ -46,6 +51,34 @@ function clearSlot(i,j){groups[i][j]={};persist();renderGroups()}
 function validateGroups(){let errors=[],seen=new Set();groups.forEach((g,i)=>{let used=g.filter(x=>x&&x.id);if(used.length<4||used.length>5)errors.push('Grupo '+(i+1)+': debe tener entre 4 y 5 jugadores.');used.forEach(p=>{if(seen.has(p.id))errors.push(p.name+' está repetido.');seen.add(p.id);if(p.hcp===''||p.hcp===undefined)errors.push('Falta hándicap de '+p.name+'.')})});let expected=eligible().filter(p=>p.guest||status(p.id)==='Voy').length;if(seen.size!==expected)errors.push('Hay '+(expected-seen.size)+' jugador(es) confirmado(s)/aprobado(s) sin asignar o asignaciones de más.');valid=errors.length===0;$('validation').textContent=valid?'✓ Grupos válidos. Todos los confirmados están asignados.':errors.join(' ');$('validation').style.color=valid?'#237344':'#a34c32';persist();return valid}
 function makeSummary(){if(!validateGroups())return;let lines=['⛳ CONFIRMACIONES DOMINGO','Fecha: '+($('date').value||'Por definir'),'Salida: '+$('time').value,'Hoyo: '+(hole===1?'1 · Front Nine':'10 · Back Nine'),'','GRUPOS'];groups.forEach((g,i)=>{lines.push('Grupo '+(i+1));g.filter(x=>x&&x.id).forEach(p=>lines.push('• '+p.name+' — HCP '+p.hcp));lines.push('')});$('summary').textContent=lines.join('\n');$('summary').style.whiteSpace='pre-line';window.summaryText=lines.join('\n')}
 function copySummary(){if(!window.summaryText)return makeSummary();navigator.clipboard.writeText(window.summaryText).then(()=>alert('Resumen copiado.')).catch(()=>alert('No se pudo copiar automáticamente.'))}
+
+function exportBackup(){
+ const data={format:"confirmaciones-domingo",version:1,exportedAt:new Date().toISOString(),players,attendance,guests,groups,hole,date:$('date').value,time:$('time').value};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='confirmaciones-domingo-respaldo-'+(data.date||new Date().toISOString().slice(0,10))+'.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('backupStatus').textContent='Respaldo generado. Guarda el archivo en un lugar seguro.';
+}
+function importBackup(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);
+   if(d.format!=='confirmaciones-domingo'||!Array.isArray(d.players)||!Array.isArray(d.guests)||!Array.isArray(d.groups)||!d.attendance||typeof d.attendance!=='object')throw new Error('El archivo no tiene el formato esperado.');
+   if(!confirm('Esto reemplazará los datos locales actuales. ¿Deseas continuar?'))return;
+   players=d.players;attendance=d.attendance;guests=d.guests;groups=d.groups;hole=d.hole===10?10:1;
+   $('date').value=d.date||'';$('time').value=d.time||'08:00';
+   persist();setHole(hole);render();
+   $('backupStatus').textContent='Respaldo restaurado correctamente.';
+   alert('Respaldo restaurado.');
+  }catch(e){alert('No se pudo importar el respaldo: '+e.message);}
+  finally{input.value='';}
+ };
+ reader.onerror=()=>{alert('No se pudo leer el archivo.');input.value='';};
+ reader.readAsText(file);
+}
 function render(){renderRoster();renderAttendance();renderGuests();renderGroups()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
 load();fillSelects();setHole(hole);render();
