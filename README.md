@@ -1,23 +1,19 @@
 # Confirmaciones Domingo
 
-Aplicación web para administrar la convocatoria de golf del domingo, asistencia, solicitudes de invitados, grupos manuales y publicación de salidas.
+Aplicación web beta para administrar convocatoria, asistencia, solicitudes de invitados, grupos manuales y publicación de la tarjeta de salidas.
 
-## Principio de funcionamiento
-**La aplicación es completamente local. No utiliza base de datos, Firebase, servidor ni sincronización entre dispositivos.**
+## Estado actual
+- Versión visible: **1.1 · Respaldo local**.
+- Toda la información se guarda localmente en el navegador del dispositivo.
+- No utiliza Firebase, base de datos, servidor ni sincronización entre teléfonos.
 
-Los datos se guardan en el almacenamiento local del navegador del dispositivo donde se utiliza la aplicación. Por eso:
-- Cada teléfono o computadora mantiene sus propios datos.
-- Los cambios hechos en un dispositivo no aparecen automáticamente en los demás.
-- Si se borra el almacenamiento del navegador o se cambia de dispositivo, los datos pueden perderse. Conviene conservar respaldos cuando se incorpore esa función.
+## Respaldo y restauración
+Desde la pestaña **Publicar**:
+1. Seleccionar **Descargar respaldo** para guardar un archivo JSON con jugadores, confirmaciones, invitados, grupos y datos de la convocatoria.
+2. Para recuperar la información, seleccionar **Importar respaldo** y elegir el archivo JSON.
+3. La importación reemplaza los datos locales actuales; la aplicación solicita confirmación antes de hacerlo.
 
-## Funciones
-- Catálogo permanente de jugadores.
-- Confirmaciones: Voy, No voy y Pendiente.
-- Solicitudes de invitados con aprobación o rechazo.
-- Hándicap de 0 a 36.
-- Salida por hoyo 1 (Front Nine) o hoyo 10 (Back Nine).
-- Armado manual de grupos de 4 o 5 jugadores.
-- Validación de grupos y resumen para compartir por WhatsApp.
+Se recomienda descargar un respaldo después de cada jornada y guardarlo en un lugar seguro. La copia de respaldo no se genera automáticamente.
 
-## Versión
-1.0 · Beta local
+## Uso
+Abrir `index.html` en un navegador moderno. Registrar jugadores, capturar asistencia, revisar invitados, armar grupos de 4 o 5 y validar antes de generar el texto para WhatsApp.
